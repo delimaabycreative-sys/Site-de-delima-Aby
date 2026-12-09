@@ -201,6 +201,9 @@ nav ul a{position:relative;z-index:1;transition:color .35s}
 @keyframes flapS{50%{transform:scaleX(.84)}}
 .logo{display:inline-flex;align-items:center;gap:8px}
 .mark{width:52px;height:42px;color:var(--rose)}
+.lname{font:400 24px/1 Mogart,Georgia,serif;color:var(--blush);white-space:nowrap;letter-spacing:.01em}
+@media(max-width:640px){.lname{font-size:17px}.mark{width:34px;height:28px}.logo{gap:5px}nav{padding-left:10px!important;gap:4px}nav ul{flex-wrap:nowrap}nav ul a{padding-left:8px!important;padding-right:8px!important;font-size:12.5px!important}}
+@media(max-width:370px){.lname{font-size:15px}nav ul a{padding-left:6px!important;padding-right:6px!important;font-size:12px!important}}
 
 .mark .wing{animation:flapS 3s ease-in-out infinite}
 .lgph{width:52px;height:42px;color:#ffcfe0;display:block;margin:0 auto 6px;opacity:.8}
@@ -233,6 +236,9 @@ body:not(.v-projets) .work{display:none}
 body.v-projets .work{padding-top:120px;min-height:100svh}
 .back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--r-pill);border:1.5px solid rgba(253,227,234,.4);color:var(--blush);text-decoration:none;font:700 14px Lato,sans-serif;margin-bottom:26px;transition:.25s}
 .back:hover{background:var(--blush);color:var(--deep)}
+/* le bouton de sortie reste visible pendant le défilement, sous la barre */
+.work .back{position:sticky;top:86px;z-index:7;background:rgba(46,5,33,.82);backdrop-filter:blur(10px);box-shadow:0 12px 26px -14px rgba(0,0,0,.8)}
+.work .back:hover{background:var(--blush)}
 .navind{position:absolute;top:0;left:0;height:44px;width:0;border-radius:var(--r-m);background:var(--fuch);box-shadow:0 0 0 0 rgba(232,61,109,.6);opacity:0;pointer-events:none;z-index:0;transition:transform .55s var(--e-spring),width .55s var(--e-spring),opacity .3s,background .4s}
 .navind.on{opacity:1}.navind.pj{background:var(--c-orange)}
 .navind.pulse{animation:navp .7s ease-out}
@@ -730,7 +736,7 @@ nav{padding-left:14px}nav ul a{padding:0 9px;font-size:14px}.step{width:100%}.he
 </div></div>
 <div id="curtain" aria-hidden="true"></div>
 <nav aria-label="Navigation principale">
- <a class="logo" href="#envol" aria-label="Delima Aby, retour en haut"><svg class="lg mark" viewBox="0 0 700 560" aria-hidden="true"><g class="wing wl" clip-path="url(#cL)"><use href="#lgp"/></g><g clip-path="url(#cC)"><use href="#lgp"/></g><g class="wing wr" clip-path="url(#cR)"><use href="#lgp"/></g></svg></a>
+ <a class="logo" href="#envol" aria-label="Delima Aby, retour en haut"><svg class="lg mark" viewBox="0 0 700 560" aria-hidden="true"><g class="wing wl" clip-path="url(#cL)"><use href="#lgp"/></g><g clip-path="url(#cC)"><use href="#lgp"/></g><g class="wing wr" clip-path="url(#cR)"><use href="#lgp"/></g></svg><span class="lname" aria-hidden="true">Delima Aby</span></a>
  <ul><li class="navind" aria-hidden="true"></li><li><a class="navab" href="#a-propos">À propos</a></li><li class="nx"><a href="#metamorphose">Parcours</a></li><li><a class="navpj" href="#projets">Projets</a></li><li class="nx"><button type="button" class="navcv" data-cv>CV ↓</button></li><li><a href="#contact">Contact</a></li></ul>
 </nav>
 
