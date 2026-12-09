@@ -926,7 +926,9 @@ const steps=[
  ["La chrysalide","Septembre 2021 – avril 2024","Graphiste & social media manager · Jumia Côte d'Ivoire","Agence de communication 360°"],
  ["Les ailes","Mai 2024 – décembre 2025","Graphiste senior · AOS Africa","Agence conseil en communication & stratégie"],
  ["L'envol","Depuis janvier 2026","Graphiste senior · Blue Lions","Agence de communication 360°",1]];
-$('steps').innerHTML=steps.map(([ph,d,t,p,now],k)=>`<li class="step${now?' now':''}"><span class="num" aria-hidden="true">0${k+1}</span><span class="ph">${ph}</span><div class="d">${d}</div><h3>${t}</h3></li>`).join('');
+/* du plus récent au plus ancien ; le numéro garde l'étape de la métamorphose */
+steps.forEach((x,k)=>x.n=k+1);steps.reverse();
+$('steps').innerHTML=steps.map(([ph,d,t,p,now],k,arr)=>`<li class="step${now?' now':''}"><span class="num" aria-hidden="true">0${arr[k].n}</span><span class="ph">${ph}</span><div class="d">${d}</div><h3>${t}</h3></li>`).join('');
 {const ol=$('steps'),NS='http://www.w3.org/2000/svg',rmm=matchMedia('(prefers-reduced-motion: reduce)').matches;let svg,live,nodes=[],L=0,ys=[];
  const yrs=steps.map(x=>(x[1].match(/\d{4}/g)||[''])[0]);
  const build=()=>{svg&&svg.remove();svg=document.createElementNS(NS,'svg');svg.setAttribute('class','spine');svg.setAttribute('aria-hidden','true');
