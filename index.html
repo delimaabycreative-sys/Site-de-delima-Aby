@@ -125,6 +125,7 @@ nav ul a{position:relative;z-index:1;transition:color .35s}
 .step:nth-of-type(even){justify-self:end}
 .step .ph{font:400 34px/1.05 Mogart,Georgia,serif;color:var(--peach);display:block;margin-bottom:10px;text-align:left}
 .step .d{font:700 14px Lato,sans-serif;color:var(--fuch)}
+.step .sd{font:400 16px/1.6 Lato,system-ui,sans-serif;color:var(--blush);opacity:.85;margin:10px 0 0;max-width:46ch}
 .step p{margin:4px 0 0;font-size:16px;color:#ffd9e6}
 .step.now{background:linear-gradient(160deg,var(--hot),#8b0d4b);border-color:var(--peach)}
 .step.now .d{color:var(--blush)}
@@ -530,6 +531,7 @@ button.btn{cursor:pointer;font-family:inherit}
 .bwh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .bwh h3{font:400 clamp(36px,4.4vw,58px)/1 Mogart,Georgia,serif;color:var(--blush);margin:0}
 .bwh span{font:400 16px Lato,system-ui,sans-serif;color:var(--peach)}
+.bwh .pp{font:900 12px/1 Lato,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--ink);background:var(--l);border:1px solid var(--p);border-radius:var(--r-pill);padding:7px 12px;align-self:center}
 .duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
 .sheet{position:relative;border-radius:var(--r-m);overflow:hidden;height:clamp(240px,30vw,420px);display:grid;place-items:center}
 .sheet.a{background:#fffaf5}
@@ -929,12 +931,12 @@ $('track').innerHTML=once+once;
 const steps=[
  ["L'éclosion","Juillet – octobre 2019","Graphiste junior · Ultimate SARL","Imprimerie spécialisée en communication visuelle et technologies audiovisuelles"],
  ["La chenille","Juillet – novembre 2020","Graphiste junior · Arts Consulting","Agence de communication 360°"],
- ["La chrysalide","Septembre 2021 – avril 2024","Graphiste & social media manager · Jumia Côte d'Ivoire","Agence de communication 360°"],
+ ["La chrysalide","Septembre 2021 – avril 2024","Graphiste & social media manager · Jumia Côte d'Ivoire","E-commerce",0,"J’ai commencé comme graphiste, sur les visuels du site et des réseaux sociaux, puis je suis progressivement devenue social media manager, en charge de la stratégie et des contenus."],
  ["Les ailes","Mai 2024 – décembre 2025","Graphiste senior · AOS Africa","Agence conseil en communication & stratégie"],
  ["L'envol","Depuis janvier 2026","Graphiste senior · Blue Lions","Agence de communication 360°",1]];
 /* du plus récent au plus ancien ; le numéro garde l'étape de la métamorphose */
 steps.forEach((x,k)=>x.n=k+1);steps.reverse();
-$('steps').innerHTML=steps.map(([ph,d,t,p,now],k,arr)=>`<li class="step${now?' now':''}"><span class="num" aria-hidden="true">0${arr[k].n}</span><span class="ph">${ph}</span><div class="d">${d}</div><h3>${t}</h3></li>`).join('');
+$('steps').innerHTML=steps.map(([ph,d,t,p,now,sd],k,arr)=>`<li class="step${now?' now':''}"><span class="num" aria-hidden="true">0${arr[k].n}</span><span class="ph">${ph}</span><div class="d">${d}</div><h3>${t}</h3>${sd?`<p class="sd">${sd}</p>`:''}</li>`).join('');
 {const ol=$('steps'),NS='http://www.w3.org/2000/svg',rmm=matchMedia('(prefers-reduced-motion: reduce)').matches;let svg,live,nodes=[],L=0,ys=[];
  const yrs=steps.map(x=>(x[1].match(/\d{4}/g)||[''])[0]);
  const build=()=>{svg&&svg.remove();svg=document.createElementNS(NS,'svg');svg.setAttribute('class','spine');svg.setAttribute('aria-hidden','true');
@@ -1112,7 +1114,7 @@ const BW=[
  {n:"nomaia",m:"kraft",t:"Nomaïa",p:"#fab716",s:"#30160e",l:"#fff4dc",on:"#30160e",cols:["#fab716","#30160e","#fff4dc"],ps:120},
  {n:"douce-nature",m:"bottle",t:"Douce Nature",tag:"La nature au naturelle",p:"#326744",s:"#33b2bf",l:"#eaf7f4",on:"#ffffff",cols:["#326744","#33b2bf","#f07a2a","#eaf7f4"],ps:90},
  {n:"jus-fruit-bio",m:"can",t:"Jus de fruit bio",p:"#841620",s:"#e09f33",l:"#fbf1e3",on:"#ffffff",cols:["#841620","#e09f33","#8a5b22","#fbf1e3"],ps:60},
- {n:"blaire",m:"tube",t:"Blaire",tag:"Skincare & Beauty",p:"#e63e77",s:"#c93179",l:"#fde7ef",on:"#ffffff",cols:["#c93179","#e63e77","#000000"],ps:80},
+ {n:"blaire",m:"tube",t:"Blaire",tag:"Skincare & Beauty",pp:1,p:"#e63e77",s:"#c93179",l:"#fde7ef",on:"#ffffff",cols:["#c93179","#e63e77","#000000"],ps:80},
  {n:"t-sougban",m:"mug",t:"T-Sougban",p:"#0c3c2e",s:"#c8a227",l:"#f4efe2",on:"#c8a227",cols:["#0c3c2e","#c8a227","#f4efe2"],ps:70},
  {n:"diner-gala",m:"invite",t:"Dîner Gala",tag:"Horizon d'Avenir 2024",p:"#7d4f9a",s:"#9c1980",l:"#f6eefa",on:"#ffffff",cols:["#9c1980","#7d4f9a","#f7aa24"]},
  {n:"dpa-ci",m:"polo",t:"DPA-CI",tag:"Industrie S.A",p:"#2e673d",s:"#d55a32",l:"#eef4ee",on:"#ffffff",cols:["#2e673d","#d55a32"]},
@@ -1162,7 +1164,7 @@ const lt=c=>{const v=parseInt(c.slice(1),16);return ((v>>16)*299+((v>>8)&255)*58
 
 const bwHTML=()=>BW.map(b=>{const c=`img/bw-${b.n}.webp`,O=`img/bw-${b.n}-on.webp`;
  const ink=lt(b.p)?b.s:b.p;
- return `<section class="bw" style="--p:${b.p};--ink:${ink};--l:${b.l}"><div class="bwh"><h3>${b.t}</h3>${b.tag?`<span>« ${b.tag} »</span>`:''}</div>
+ return `<section class="bw" style="--p:${b.p};--ink:${ink};--l:${b.l}"><div class="bwh"><h3>${b.t}</h3>${b.tag?`<span>« ${b.tag} »</span>`:''}${b.pp?'<em class="pp">Projet personnel</em>':''}</div>
  <div class="duo">
   <div class="sheet a"><div class="la" data-n="${b.n}" role="img" aria-label="Logo ${b.t} animé"></div><button type="button" class="la-re" aria-label="Rejouer l’animation ${b.t}">↻</button><svg class="hand" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M70 250 C140 268 260 262 330 244"/></svg></div>
   <div class="sheet b"><img src="${O}" alt="Logo ${b.t} en version couleur inversée"></div>
@@ -1186,6 +1188,8 @@ const openP=id=>{const k=P.findIndex(p=>p.id===id),p=P[k];if(!p)return false;sho
   $('plist').hidden=true;$('pdetail').hidden=false;return true};
 /* textes des projets, fournis par Delima : [intitulé, texte] (aucun texte inventé) */
 const CASE={
+ '33-export':[['Le contexte','Ce projet a été réalisé dans le cadre d’un appel d’offres lancé par la marque 33 Export.'],
+        ['Ma proposition','J’ai conçu ces visuels de campagne autour du football, en réponse au brief de la marque.']],
  campagnes:[['Les campagnes','Au fil de mon parcours, j’ai eu l’occasion de collaborer à la réalisation de campagnes publicitaires pour différentes marques et dans plusieurs secteurs d’activité : sport, finance, lifestyle, produits et bien d’autres.'],
         ['La sélection','Cette sélection rassemble des projets aux univers variés, imaginés autour de différents besoins de communication. Chaque campagne a été l’occasion de développer des concepts créatifs adaptés à l’identité de la marque, de valoriser ses produits ou services et de capter l’attention du public à travers des compositions visuelles impactantes.'],
         ['En résumé','Ces expériences témoignent de ma capacité à m’adapter à différents briefs, à explorer de nouveaux univers graphiques et à apporter une réponse créative à chaque projet.']],
@@ -1212,7 +1216,7 @@ const CASE={
         ['Mon évolution','Graphiste → Social Media Manager → Community Manager → Content Creator'],
         ['Ce que j’y ai appris','Au fil de cette expérience, j’ai appris à maîtriser les codes de la communication digitale, à concevoir des contenus adaptés aux objectifs de la marque, à animer les communautés et à participer activement à sa visibilité sur les différentes plateformes.'],
         ['En résumé','Bien plus qu’une expérience professionnelle, Jumia a été un véritable terrain d’apprentissage, de découverte et d’évolution qui a contribué à construire la professionnelle que je suis aujourd’hui.']],
- blaire:[['Le projet','Blaire est un projet fictif de marque cosmétique que j’ai imaginé dans une démarche d’exploration et de développement créatif.'],
+ blaire:[['Le projet','Blaire est un projet personnel : une marque cosmétique fictive que j’ai imaginée par goût pour l’univers de la beauté, dans une démarche d’exploration et de développement créatif.'],
         ['L’objectif','Me lancer dans l’univers du packaging produit, découvrir les spécificités du design cosmétique et expérimenter de nouvelles approches graphiques.'],
         ['La démarche','À travers ce projet, j’ai souhaité sortir de ma zone de confort, explorer de nouvelles techniques de conception et développer mes compétences en identité visuelle, design d’emballage et mise en valeur des produits cosmétiques.']],
  'banque-atlantique':[['Le groupe','Banque Atlantique est un groupe bancaire panafricain, filiale du Groupe Banque Centrale Populaire (BCP), présent dans plusieurs pays d’Afrique de l’Ouest. Il accompagne les particuliers et les entreprises à travers une diversité de produits et de services financiers.'],
