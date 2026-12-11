@@ -162,9 +162,9 @@ nav ul a{position:relative;z-index:1;transition:color .35s}
 /* prix : arrivée en éventail, survol doré */
 .award{transition:transform .6s var(--e-spring),box-shadow .4s,border-color .4s}
 .awards .award{opacity:0;transform:translateY(50px) rotate(var(--rt,0deg))}
-.awards .award:nth-child(1){--rt:-4deg}.awards .award:nth-child(3){--rt:4deg}
+.awards .award:nth-child(1){--rt:-4deg}.awards .award:nth-child(3){--rt:3deg}.awards .award:nth-child(4){--rt:5deg}
 .awards.on .award{opacity:1;transform:none;transition:opacity .8s,transform 1s var(--e-spring)}
-.awards.on .award:nth-child(2){transition-delay:.12s}.awards.on .award:nth-child(3){transition-delay:.24s}
+.awards.on .award:nth-child(2){transition-delay:.12s}.awards.on .award:nth-child(3){transition-delay:.24s}.awards.on .award:nth-child(4){transition-delay:.36s}
 .awards.on .award:hover{transform:translateY(-8px);border-color:var(--c-orange);box-shadow:0 28px 50px -28px #000,0 0 0 1px var(--c-orange)}
 .ongyr span{font:700 14px Lato,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c-sand)}
 @media(max-width:760px){.pics[data-slot=ong]{height:auto;grid-template-rows:auto}.pics[data-slot=ong] .slot{aspect-ratio:1/1;height:auto}.pics[data-slot=ong] .slot:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:4/3}}
@@ -172,7 +172,8 @@ nav ul a{position:relative;z-index:1;transition:color .35s}
 .slot.full{display:block;padding:0;border:0;overflow:hidden;box-shadow:0 24px 50px -24px #000}
 .slot img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-m)}
 .px-in{scale:1.14;will-change:translate}
-.aw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.aw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(max-width:1100px){.aw{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .award{border-radius:var(--r-m);background:rgba(255,255,255,.06);border:1px solid rgba(255,211,226,.22);padding:14px}
 .award .slot{aspect-ratio:4/5}.award .slot img{object-position:50% 30%}
 .award b{display:block;font:900 16px Lato,sans-serif;margin:12px 4px 2px}.award span{display:block;font-size:14px;line-height:1.45;color:var(--peach);margin:0 4px}
@@ -820,7 +821,7 @@ nav{padding-left:14px}nav ul a{padding:0 9px;font-size:14px}.step{width:100%}.he
   <div><b data-n="5">0</b><span>années de design</span></div>
   <div><b id="nItems" data-n="125" data-s="+">0</b><span>visuels réalisés</span></div>
   <div><b data-n="12" data-s="+">0</b><span>marques accompagnées</span></div>
-  <div><b data-n="3">0</b><span>distinctions</span></div>
+  <div><b data-n="4">0</b><span>distinctions</span></div>
  </div>
 </div></section>
 
@@ -1271,7 +1272,8 @@ document.querySelectorAll('.pics').forEach(p=>{const ph=about[p.dataset.slot];p.
 const awards=[
  {p:'img/prix-ambassador-2025.webp',t:'Ambassador of Feminine Graphic Design',y:'Fondation Sunrise · catégorie Startup · 2025',a:"Delima Aby tenant le trophée Ambassador of Feminine Graphic Design 2025"},
  {p:'img/prix-ellcrea-2024.webp',t:"Prix Ell'Créa",y:'Fondation Sunrise · 2024',a:"Delima Aby assise avec son trophée du prix Ell'Créa"},
- {p:'img/prix-aca-2023.webp',t:"Certification d'honneur ACA",y:'African Creative Awards · édition 1, nominée finaliste · 2023',a:"Diplôme d'honneur des African Creative Awards 2023 au nom de Delima Aby, encadré"}];
+ {p:'img/prix-aca-2023.webp',t:"Certification d'honneur ACA",y:'African Creative Awards · édition 1, nominée finaliste · 2023',a:"Diplôme d'honneur des African Creative Awards 2023 au nom de Delima Aby, encadré"},
+ {p:'img/prix-simplon.webp',t:"Distinction Simplon Côte d'Ivoire",y:'Pour l’impact sur les réseaux et la formation des jeunes',a:"Delima Aby tenant son trophée devant le mur de partenaires de Simplon Côte d'Ivoire"}];
 $('aw').innerHTML=(awards.length?awards:[{},{},{}]).map(a=>`<div class="award"><div class="slot${a.p?' full':''}">${a.p?`<img src="${a.p}" alt="${a.a}" loading="lazy">`:`<span>${fly1}Photo à venir</span>`}</div><b>${a.t||'Nom du prix'}</b><span>${a.y||'Année · organisateur'}</span></div>`).join('');
 const f=$('f'),msg=$('msg');
 const cs=$('contact'),cw=cs.querySelector('.cwrd');cw.innerHTML=[...'Écris-moi.'].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
